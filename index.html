@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidade-Fantasma: O Vírus Vetorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=VT323&display=swap');
+        
+        :root {
+            --neon-green: #39ff14;
+            --matrix-green: #00ff41;
+            --dark-bg: #0d0208;
+        }
+        
+        body {
+            font-family: 'VT323', monospace;
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            overflow-x: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--matrix-green);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--matrix-green) }
+        }
+        
+        .glitch {
+            position: relative;
+            color: white;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 red;
+            animation: glitch-effect 3s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 blue;
+            animation: glitch-effect 2s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px var(--neon-green),
+                         0 0 10px var(--neon-green),
+                         0 0 20px var(--neon-green),
+                         0 0 40px #0ff,
+                         0 0 80px #0ff;
+        }
+        
+        .terminal-line {
+            border-left: 2px solid var(--matrix-green);
+            padding-left: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .question-box {
+            border: 1px dashed var(--matrix-green);
+            padding: 1rem;
+            margin: 1rem 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .question-box:hover {
+            box-shadow: 0 0 10px var(--matrix-green);
+        }
+        
+        .btn-matrix {
+            background-color: transparent;
+            border: 1px solid var(--matrix-green);
+            color: var(--matrix-green);
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-matrix:hover {
+            background-color: var(--matrix-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 10px var(--matrix-green);
+        }
+        
+        .btn-matrix:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        #cityscape {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: -1;
+            opacity: 0.2;
+            background: linear-gradient(to top, var(--dark-bg) 10%, transparent 90%);
+        }
+        
+        .progress-tracker {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px;
+            border: 1px solid var(--matrix-green);
+            background-color: rgba(13, 2, 8, 0.8);
+        }
+        
+        .code-block {
+            background-color: rgba(0, 15, 1, 0.3);
+            padding: 15px;
+            border-left: 3px solid var(--matrix-green);
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="p-5 max-w-4xl mx-auto">
+    <div class="progress-tracker">
+        <div class="neon-text">INFILTRAÇÃO: <span id="progress">0%</span></div>
+        <div class="neon-text">DEEP SCAN: <span id="score">0/5</span></div>
+    </div>
+
+    <header class="mb-10">
+        <h1 class="glitch text-5xl mb-2 text-center" data-text="CIDADE-FANTASMA">CIDADE-FANTASMA</h1>
+        <div class="terminal-line typewriter text-xl">
+            <p class="neon-text">[ERRO CRÍTICO] TODAS AS CONEXÕES INTERROMPIDAS</p>
+        </div>
+    </header>
+
+    <main>
+        <div id="intro" class="mb-10">
+            <div class="terminal-line mb-3">
+                <p>SISTEMA DE ALERTA: .UNKNOWN_VECTOR</p>
+                <p>Uma entidade vetorial invadiu os sistemas principais.</p>
+            </div>
+            
+            <div class="question-box">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aa20e67e-62f1-44e7-a831-3e1c47091975.png" alt="Digital cityscape with glitching skyscrapers and neon green grid lines fading into darkness" class="w-full mb-4" />
+                <div class="terminal-line">
+                    <p>CARREGANDO PERFIL: INVESTIGADOR JADE-7834</p>
+                    <p>Olá, investigadora. A cidade inteira desapareceu da rede mundial. Um vírus vetorial isolou todos os dispositivos e criou uma simulação infinita.</p>
+                    <p>A chave para romper o ciclo está nos vetores Java escondidos nos códigos da cidade.</p>
+                    <p>Cada acerto revela a saída. Cada erro te prende mais fundo no delírio binário.</p>
+                </div>
+                <button id="start-btn" class="btn-matrix mt-3">INICIAR DECODIFICAÇÃO</button>
+            </div>
+        </div>
+
+        <div id="quiz-container" class="hidden">
+            <!-- Questions will be injected here -->
+        </div>
+
+        <div id="result" class="hidden text-center py-10">
+            <div id="final-message"></div>
+            <button id="restart-btn" class="btn-matrix mt-5">REINICIAR SIMULAÇÃO</button>
+        </div>
+    </main>
+
+    <div id="cityscape"></div>
+
+    <script>
+        const questions = [
+            {
+                question: "Qual é a forma correta de declarar um vetor em Java para armazenar 5 inteiros?",
+                code: `
+                    // [SYSTEM] Fragmento de código encontrado no servidor principal
+                    // Escolha a opção correta para continuar a decodificação
+                `,
+                options: [
+                    "int[] array = new int[5];",
+                    "int array = new int(5);",
+                    "int array[5];",
+                    "array int = new array[5];"
+                ],
+                answer: 0,
+                explanation: "[CORRETO] Em Java, vetores são declarados com tipo[] nome = new tipo[tamanho]. Resistência ao vírus: +20%"
+            },
+            {
+                question: "Ao tentar acessar array[5] em um vetor de tamanho 5, o que ocorre?",
+                code: `
+                    int[] valores = {10, 20, 30, 40, 50};
+                    System.out.println(valores[5]); // [ALERTA] Índice suspeito detectado
+                `,
+                options: [
+                    "Retorna o valor 0",
+                    "Retorna null",
+                    "Lança ArrayIndexOutOfBoundsException",
+                    "Retorna o último elemento (50)"
+                ],
+                answer: 2,
+                explanation: "[EXCEÇÃO] Em Java, índices começam em 0. Acesso a índices inválidos lança ArrayIndexOutOfBoundsException. Cuidado com os limites do vetor!"
+            },
+            {
+                question: "Qual método retorna o tamanho de um vetor em Java?",
+                code: `
+                    String[] cidadesFantasma = {"Neo-Tóquio", "Silicon Valhalla", "Bytegrad"};
+                    // [SYSTEM] Complete o código para calcular o tamanho
+                `,
+                options: [
+                    "cidadesFantasma.size()",
+                    "cidadesFantasma.length()",
+                    "cidadesFantasma.length",
+                    "Arrays.size(cidadesFantasma)"
+                ],
+                answer: 2,
+                explanation: "[DADO RECUPERADO] Em Java, arrays têm uma propriedade length, não um método. Não use parênteses!"
+            },
+            {
+                question: "Como inicializar um vetor com valores específicos em Java?",
+                code: `
+                    // [ALERTA] Código corrompido encontrado na fonte do vírus
+                    // Reconstrua a inicialização correta
+                `,
+                options: [
+                    "int[] nums = {1, 2, 3};",
+                    "int[] nums = new int[]{1, 2, 3};",
+                    "int[] nums = new int[3]{1, 2, 3};",
+                    "Tanto A quanto B"
+                ],
+                answer: 3,
+                explanation: "[DECODIFICADO] Ambas as sintaxes são válidas em Java. O vírus estava tentando ocultar essa dualidade."
+            },
+            {
+                question: "O que este código imprimirá? int[] x = {0,1}; x = Arrays.copyOf(x, 4); System.out.println(x.length);",
+                code: `
+                    // [TRECHO FINAL] Último fragmento necessário para a chave
+                    int[] x = {0,1};
+                    x = Arrays.copyOf(x, 4);
+                    System.out.println(x.length); // [DECRYPT] Saída esperada?
+                `,
+                options: [
+                    "2",
+                    "4",
+                    "0",
+                    "Erro de compilação"
+                ],
+                answer: 1,
+                explanation: "[CHAVE ENCONTRADA] Arrays.copyOf cria um novo array com o tamanho especificado, preenchendo com zeros se maior que o original."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let progress = 0;
+        const totalQuestions = questions.length;
+        const progressIncrement = 100 / totalQuestions;
+
+        document.getElementById('start-btn').addEventListener('click', startQuiz);
+        document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+
+        function startQuiz() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= totalQuestions) {
+                showResult();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            let html = `
+                <div class="question-box">
+                    <div class="terminal-line mb-3">
+                        <p>[DESAFIO ${currentQuestion + 1}/${totalQuestions}] NÍVEL DE INFILTRAÇÃO: ${Math.round(progress)}%</p>
+                    </div>
+                    <h3 class="text-xl mb-3 neon-text">${q.question}</h3>
+                    ${q.code ? `<div class="code-block"><pre>${q.code}</pre></div>` : ''}
+                    <div class="options mt-5">
+            `;
+
+            q.options.forEach((option, index) => {
+                html += `
+                    <div class="mb-2">
+                        <button onclick="checkAnswer(${index})" class="btn-matrix w-full text-left">${String.fromCharCode(65 + index)}) ${option}</button>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            document.getElementById('quiz-container').innerHTML = html;
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll('#quiz-container .btn-matrix');
+            
+            // Disable all buttons
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+            
+            if (selectedIndex === q.answer) {
+                buttons[selectedIndex].classList.add('bg-green-900');
+                buttons[selectedIndex].classList.add('border-green-400');
+                score++;
+                progress += progressIncrement;
+                showAlert(q.explanation, true);
+            } else {
+                buttons[selectedIndex].classList.add('bg-red-900');
+                buttons[selectedIndex].classList.add('border-red-400');
+                buttons[q.answer].classList.add('bg-green-900');
+                buttons[q.answer].classList.add('border-green-400');
+                showAlert(`[ERRO] Resposta incorreta. ${q.explanation}`, false);
+            }
+            
+            updateProgress();
+            setTimeout(() => {
+                currentQuestion++;
+                showQuestion();
+            }, 2500);
+        }
+
+        function showAlert(message, isCorrect) {
+            const alertBox = document.createElement('div');
+            alertBox.className = `terminal-line mt-3 p-3 ${isCorrect ? 'bg-green-900' : 'bg-red-900'}`;
+            alertBox.innerHTML = message;
+            document.querySelector('#quiz-container .question-box').appendChild(alertBox);
+        }
+
+        function updateProgress() {
+            document.getElementById('progress').textContent = `${Math.round(progress)}%`;
+            document.getElementById('score').textContent = `${score}/${totalQuestions}`;
+            
+            // Change cityscape based on progress
+            const cityscape = document.getElementById('cityscape');
+            if (progress > 80) {
+                cityscape.style.backgroundImage = "url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a2aecf58-12c2-46cd-9669-f0c3aa4bb8ed.png')";
+                cityscape.style.opacity = "0.5";
+            } else if (progress > 60) {
+                cityscape.style.backgroundImage = "url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7048d9fe-504e-4d4c-bc61-a2528b43ae3c.png')";
+                cityscape.style.opacity = "0.4";
+            } else if (progress > 40) {
+                cityscape.style.backgroundImage = "url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a31bbbe9-1a60-4789-8191-7abadd1340f0.png')";
+                cityscape.style.opacity = "0.3";
+            } else if (progress > 20) {
+                cityscape.style.backgroundImage = "url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55437aa5-af27-4217-a2c5-9f086e062292.png')";
+                cityscape.style.opacity = "0.2";
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.remove('hidden');
+            
+            const messageDiv = document.getElementById('final-message');
+            let message = '';
+            
+            if (score === totalQuestions) {
+                message = `
+                    <div class="glitch text-4xl mb-5" data-text="DESCONEXÃO BEM-SUCEDIDA">DESCONEXÃO BEM-SUCEDIDA</div>
+                    <div class="terminal-line">
+                        <p>[SINAL RESTAURADO] Todos os sistemas reiniciando...</p>
+                        <p>Pontuação final: ${score}/${totalQuestions}</p>
+                        <p class="neon-text">Você quebrou o ciclo do vírus vetorial!</p>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/71e975b1-0305-43f8-8ed2-836b5a4631ec.png" alt="Digital gateway opening with glowing green light and binary code streaming out" class="mx-auto mt-5" />
+                    </div>
+                `;
+            } else if (score >= totalQuestions / 2) {
+                message = `
+                    <div class="glitch text-4xl mb-5" data-text="CONEXÃO PARCIAL">CONEXÃO PARCIAL</div>
+                    <div class="terminal-line">
+                        <p>[ALERTA] Alguns sistemas ainda comprometidos</p>
+                        <p>Pontuação final: ${score}/${totalQuestions}</p>
+                        <p>O vírus ainda mantém controle parcial sobre a cidade.</p>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e3c4ebf5-87d1-4435-ab28-6b7c77fa68f6.png" alt="Partially glitching cityscape with some buildings solid and others pixelated" class="mx-auto mt-5" />
+                    </div>
+                `;
+            } else {
+                message = `
+                    <div class="glitch text-4xl mb-5" data-text="FALHA CRÍTICA">FALHA CRÍTICA</div>
+                    <div class="terminal-line">
+                        <p>[PERIGO] O vírus assumiu o controle</p>
+                        <p>Pontuação final: ${score}/${totalQuestions}</p>
+                        <p>A simulação se tornou sua nova realidade.</p>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cf6ce76a-623e-46d8-9191-9a9615854fab.png" alt="Fully corrupted digital city with red warning symbols and binary code consuming everything" class="mx-auto mt-5" />
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            progress = 0;
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('intro').classList.remove('hidden');
+            document.getElementById('cityscape').style.backgroundImage = '';
+            document.getElementById('cityscape').style.opacity = '0.2';
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
+
+>
+
+
+
